@@ -20,8 +20,8 @@ const { name, status, summary, features, tags, href, linkLabel } = Astro.props;
 
 <Card
   class={`w-full p-8 md:p-10
-          border-purple-500/40
-          hover:border-purple-400`}
+          border-blue-500/40
+          hover:border-blue-400`}
 >
   <!-- Encabezado: nombre y estado -->
   <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4">
@@ -45,7 +45,7 @@ const { name, status, summary, features, tags, href, linkLabel } = Astro.props;
   <ul class="space-y-2 mb-6">
     {features.map((feature) => (
       <li class="text-gray-300 flex gap-2 leading-relaxed">
-        <span class="text-purple-400" aria-hidden="true">•</span>
+        <span class="text-blue-400" aria-hidden="true">•</span>
         <span>{feature}</span>
       </li>
     ))}
@@ -56,9 +56,9 @@ const { name, status, summary, features, tags, href, linkLabel } = Astro.props;
         class="px-3 py-1
                rounded-full
                text-xs font-semibold
-               text-purple-300
-               bg-purple-500/15
-               border border-purple-500/35"
+               text-blue-300
+               bg-blue-500/15
+               border border-blue-500/35"
       >
         {tag}
       </span>

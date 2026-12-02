@@ -18,11 +18,11 @@ html {
 /* Efectos propios del portafolio (Tailwind no los trae). */
 
 .text-glow {
-  text-shadow: 0 0 12px rgba(168, 85, 247, 0.8);
+  text-shadow: 0 0 12px rgba(59, 130, 246, 0.8);
 }
 
 .shadow-neon {
-  box-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
 }
 
 /* Animación de aparición: las secciones con la clase `reveal` parten ocultas
