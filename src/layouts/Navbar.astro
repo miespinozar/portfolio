@@ -31,11 +31,11 @@ const paginaActual = sinBase(Astro.url.pathname);
           class:list={[
             `relative whitespace-nowrap
              after:absolute after:-bottom-1
-             after:h-[2px] after:bg-[#a78bfa]
+             after:h-[2px] after:bg-[#60a5fa]
              after:transition-all after:duration-300`,
             paginaActual === link.href
-              ? // Página actual: color morado y la línea siempre visible
-                `text-[#a78bfa]
+              ? // Página actual: color azul y la línea siempre visible
+                `text-[#60a5fa]
                  after:left-0 after:w-full`
               : // Las demás: la línea crece desde el centro al pasar el mouse
                 `text-gray-200
@@ -59,7 +59,7 @@ const paginaActual = sinBase(Astro.url.pathname);
              -mr-2 p-2 rounded-lg
              text-gray-200
              hover:bg-white/10
-             focus-visible:outline-2 focus-visible:outline-[#a78bfa]"
+             focus-visible:outline-2 focus-visible:outline-[#60a5fa]"
     >
       <!-- Icono: tres líneas (menú cerrado) -->
       <svg
@@ -108,10 +108,10 @@ const paginaActual = sinBase(Astro.url.pathname);
         class:list={[
           `block
            py-3
-           hover:text-[#a78bfa]`,
-          // Página actual: en morado
+           hover:text-[#60a5fa]`,
+          // Página actual: en azul
           paginaActual === link.href
-            ? "text-[#a78bfa] font-semibold"
+            ? "text-[#60a5fa] font-semibold"
             : "text-gray-200",
         ]}
       >

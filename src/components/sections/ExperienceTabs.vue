@@ -204,10 +204,10 @@ function onKey(event: KeyboardEvent, index: number) {
         @click="activeId = tab.id"
         @keydown="onKey($event, index)"
         class="w-full text-left px-4 py-3 rounded-xl transition-all duration-300
-               focus-visible:outline-2 focus-visible:outline-[#a78bfa]"
+               focus-visible:outline-2 focus-visible:outline-[#60a5fa]"
         :class="
           activeId === tab.id
-            ? 'bg-purple-500/10 text-white shadow-lg shadow-purple-500/20 border-l-4 border-purple-400'
+            ? 'bg-blue-500/10 text-white shadow-lg shadow-blue-500/20 border-l-4 border-blue-400'
             : 'text-gray-400 hover:text-white'
         "
       >
@@ -246,7 +246,7 @@ function onKey(event: KeyboardEvent, index: number) {
               :key="i"
               class="text-gray-300 flex gap-2 leading-relaxed text-left md:text-justify"
             >
-              <span class="text-purple-400 leading-relaxed" aria-hidden="true">•</span>
+              <span class="text-blue-400 leading-relaxed" aria-hidden="true">•</span>
               <span>{{ item }}</span>
             </li>
           </ul>
@@ -281,12 +281,12 @@ function onKey(event: KeyboardEvent, index: number) {
                            bg-white/5 shadow-md
                            transition-all duration-300 ease-out
                            hover:bg-white/10
-                           hover:border-purple-400/40"
+                           hover:border-blue-400/40"
                   >
                     <svg
                       v-if="tool.icon"
                       :viewBox="tool.viewBox ?? '0 0 24 24'"
-                      class="w-5 h-5 shrink-0 fill-current text-purple-300"
+                      class="w-5 h-5 shrink-0 fill-current text-blue-300"
                       aria-hidden="true"
                     >
                       <path :d="tool.icon" />
