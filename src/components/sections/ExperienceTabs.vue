@@ -204,11 +204,11 @@ function onKey(event: KeyboardEvent, index: number) {
         @click="activeId = tab.id"
         @keydown="onKey($event, index)"
         class="w-full text-left px-4 py-3 rounded-xl transition-all duration-300
-               focus-visible:outline-2 focus-visible:outline-[#60a5fa]"
+               focus-visible:outline-2 focus-visible:outline-acento"
         :class="
           activeId === tab.id
-            ? 'bg-blue-500/10 text-white shadow-lg shadow-blue-500/20 border-l-4 border-blue-400'
-            : 'text-gray-400 hover:text-white'
+            ? 'bg-blue-500/10 text-fuerte shadow-lg shadow-blue-500/20 border-l-4 border-acento'
+            : 'text-tenue hover:text-fuerte'
         "
       >
         {{ tab.title }}
@@ -234,19 +234,19 @@ function onKey(event: KeyboardEvent, index: number) {
         <!-- Los espacios van en este div interno: un panel oculto con until-found
              igual dibuja su propio margen o relleno. -->
         <div class="space-y-6">
-          <h3 class="text-white text-2xl font-semibold">
+          <h3 class="text-fuerte text-2xl font-semibold">
             {{ tab.role }}
           </h3>
-          <p class="text-gray-400">
+          <p class="text-tenue">
             {{ tab.subtitle }}
           </p>
           <ul class="space-y-1">
             <li
               v-for="(item, i) in tab.items"
               :key="i"
-              class="text-gray-300 flex gap-2 leading-relaxed text-left md:text-justify"
+              class="text-suave flex gap-2 leading-relaxed text-left md:text-justify"
             >
-              <span class="text-blue-400 leading-relaxed" aria-hidden="true">•</span>
+              <span class="text-acento leading-relaxed" aria-hidden="true">•</span>
               <span>{{ item }}</span>
             </li>
           </ul>
@@ -255,7 +255,7 @@ function onKey(event: KeyboardEvent, index: number) {
           <div v-if="tab.tools.length" class="pt-2">
             <!-- Título y botón para pausar -->
             <div class="flex items-center justify-between gap-4 mb-3">
-              <p class="text-sm font-semibold text-gray-400">
+              <p class="text-sm font-semibold text-tenue">
                 Herramientas utilizadas
               </p>
 
@@ -277,21 +277,21 @@ function onKey(event: KeyboardEvent, index: number) {
                     class="flex items-center gap-3 px-4 py-3
                            whitespace-nowrap
                            rounded-2xl
-                           border border-white/10
-                           bg-white/5 shadow-md
+                           border border-contraste/10
+                           bg-tarjeta shadow-md
                            transition-all duration-300 ease-out
-                           hover:bg-white/10
-                           hover:border-blue-400/40"
+                           hover:bg-tarjeta-encima
+                           hover:border-acento/40"
                   >
                     <svg
                       v-if="tool.icon"
                       :viewBox="tool.viewBox ?? '0 0 24 24'"
-                      class="w-5 h-5 shrink-0 fill-current text-blue-300"
+                      class="w-5 h-5 shrink-0 fill-current text-acento-suave"
                       aria-hidden="true"
                     >
                       <path :d="tool.icon" />
                     </svg>
-                    <span class="text-sm text-gray-200 font-medium">
+                    <span class="text-sm text-texto font-medium">
                       {{ tool.name }}
                     </span>
                   </div>

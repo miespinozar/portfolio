@@ -36,12 +36,24 @@ const imagen = new URL(url("/og-image.png"), Astro.site).href;
     <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <!-- El sitio es oscuro: así el navegador también pinta oscuras sus barras de
-         desplazamiento y su fondo mientras carga (se nota sobre todo en Firefox). -->
-    <meta name="color-scheme" content="dark" />
+    <!-- El sitio tiene tema claro y oscuro: así el navegador pinta sus barras de
+         desplazamiento y su fondo del color correcto mientras carga. -->
+    <meta name="color-scheme" content="light dark" />
 
     <!-- Si en otra página pausaste las animaciones, siguen pausadas desde el primer
          cuadro (ver el botón "Pausar" de los carruseles, abajo). -->
+    <!-- Tema claro u oscuro desde el primer cuadro, sin parpadeo: el que elegiste con
+         el botón ☀️/🌙 de la barra o, si nunca lo usaste, el del sistema. -->
+    <script is:inline>
+      try {
+        var tema = localStorage.getItem("tema");
+        if (tema !== "claro" && tema !== "oscuro") {
+          tema = matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "oscuro";
+        }
+        document.documentElement.setAttribute("data-tema", tema);
+      } catch {}
+    </script>
+
     <script is:inline>
       try {
         if (localStorage.getItem("animaciones") === "pausadas") {
@@ -80,8 +92,10 @@ const imagen = new URL(url("/og-image.png"), Astro.site).href;
           transform: none !important;
         }
 
-        /* El botón de pausa necesita JavaScript; sin él no se muestra. */
-        [data-pausar] {
+        /* Los botones de pausa y de tema necesitan JavaScript; sin él no se muestran
+           (el tema sigue al sistema igual, gracias a color-scheme). */
+        [data-pausar],
+        [data-tema-boton] {
           display: none !important;
         }
       </style>
@@ -90,8 +104,8 @@ const imagen = new URL(url("/og-image.png"), Astro.site).href;
 
   <body class="
   min-h-screen
-  text-gray-200
-  bg-[radial-gradient(ellipse_at_top,_#1e293b,_#020617)]
+  text-texto
+  bg-[radial-gradient(ellipse_at_top,_var(--tema-fondo-arriba),_var(--tema-fondo-abajo))]
 ">
     <!-- Primer elemento con Tab: salta el menú y va directo al contenido de la página.
          Se ve solo al enfocarlo. Cada página pone id="contenido" en su <main>. -->

@@ -7,9 +7,70 @@
   --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
+/* ── Tema claro y oscuro ──────────────────────────────────────────────
+   Cada color tiene nombre (texto, acento…) y dos valores: light-dark(claro, oscuro).
+   El navegador elige según `color-scheme`: lo que diga el sistema o, si apretaste
+   el botón ☀️/🌙 de la barra, lo que elegiste (BaseLayout pone data-tema en <html>).
+   Los valores oscuros son los colores originales del sitio. */
+
 html {
-  /* Sitio oscuro: barras de desplazamiento y controles del navegador también oscuros. */
+  color-scheme: light dark;
+}
+
+html[data-tema="claro"] {
+  color-scheme: light;
+}
+
+html[data-tema="oscuro"] {
   color-scheme: dark;
+}
+
+:root {
+  --tema-fuerte: light-dark(#0f172a, #ffffff); /* títulos */
+  --tema-texto: light-dark(#1e293b, #e5e7eb); /* texto normal */
+  --tema-suave: light-dark(#334155, #d1d5db); /* párrafos */
+  --tema-tenue: light-dark(#475569, #9ca3af); /* fechas, notas */
+  --tema-contraste: light-dark(#0f172a, #ffffff); /* bordes y fondos de tarjeta (con transparencia) */
+  --tema-acento: light-dark(#1565d8, #60a5fa); /* azul: links, página actual (tono 215°, nada de índigo) */
+  --tema-acento-suave: light-dark(#1a5ad6, #93c5fd);
+  --tema-acento-claro: light-dark(#155fcf, #bfdbfe);
+  --tema-etiqueta: light-dark(#155e75, #67e8f9); /* etiquetas celestes ("En desarrollo") */
+  --tema-barra: light-dark(#ffffff, #0f0f14); /* barra de navegación */
+  --tema-fondo-arriba: light-dark(#f5f6f8, #1e293b); /* claro: gris muy suave */
+  --tema-fondo-abajo: light-dark(#eceef2, #020617);
+  --tema-nombre-sombra: light-dark(#7dd3fc, #2563eb); /* sombra del nombre en "Sobre Matías": celeste en claro */
+  --tema-tarjeta: light-dark(#ffffff, rgb(255 255 255 / 0.05)); /* claro: tarjetas blancas */
+  --tema-tarjeta-encima: light-dark(#f8fafc, rgb(255 255 255 / 0.1));
+  --tema-sombra-barra: light-dark(rgb(15 23 42 / 0.1), transparent);
+  --tema-brillo: light-dark(rgba(59, 130, 246, 0.25), rgba(59, 130, 246, 0.8));
+  --tema-brillo-linea: light-dark(rgba(59, 130, 246, 0.35), rgba(59, 130, 246, 0.6));
+}
+
+/* Con `inline`, las clases (text-texto, bg-contraste/5…) usan la variable directo
+   y cambian solas con el tema. */
+@theme inline {
+  --color-fuerte: var(--tema-fuerte);
+  --color-texto: var(--tema-texto);
+  --color-suave: var(--tema-suave);
+  --color-tenue: var(--tema-tenue);
+  --color-contraste: var(--tema-contraste);
+  --color-acento: var(--tema-acento);
+  --color-acento-suave: var(--tema-acento-suave);
+  --color-acento-claro: var(--tema-acento-claro);
+  --color-etiqueta: var(--tema-etiqueta);
+  --color-barra: var(--tema-barra);
+  --color-tarjeta: var(--tema-tarjeta);
+  --color-nombre-sombra: var(--tema-nombre-sombra);
+  --color-tarjeta-encima: var(--tema-tarjeta-encima);
+}
+
+/* El botón ☀️/🌙 muestra el ícono del tema al que te lleva. */
+html[data-tema="claro"] .si-oscuro,
+html[data-tema="oscuro"] .si-claro {
+  display: none;
+}
+
+html {
   /* La barra de navegación es fija: sin esto, al saltar a una sección o al recorrer la
      página con Tab hacia atrás, lo enfocado quedaba escondido debajo de ella. */
   scroll-padding-top: 5rem;
@@ -18,11 +79,11 @@ html {
 /* Efectos propios del portafolio (Tailwind no los trae). */
 
 .text-glow {
-  text-shadow: 0 0 12px rgba(59, 130, 246, 0.8);
+  text-shadow: 0 0 12px var(--tema-brillo);
 }
 
 .shadow-neon {
-  box-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
+  box-shadow: 0 0 15px var(--tema-brillo-linea);
 }
 
 /* Animación de aparición: las secciones con la clase `reveal` parten ocultas
