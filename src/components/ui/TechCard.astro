@@ -19,7 +19,6 @@ const { name, icon, viewBox = "0 0 24 24" } = Astro.props;
           border-white/10
           hover:border-purple-400/40`}
 >
-  <!-- Icono -->
   {icon && (
     <svg
       viewBox={viewBox}
@@ -29,8 +28,6 @@ const { name, icon, viewBox = "0 0 24 24" } = Astro.props;
       <path d={icon} />
     </svg>
   )}
-
-  <!-- Nombre -->
   <p class="text-gray-200 font-medium">
     {name}
   </p>
