@@ -34,6 +34,23 @@ const projects = [
     linkLabel: "Ver en GitLab",
   },
   {
+    name: "Quimera",
+    status: "En uso diario · v0.1.4",
+    summary:
+      "Cliente de WhatsApp Web para Linux hecho en Rust con Tauri 2. Envuelve la web oficial en una app nativa, sin hablar el protocolo de WhatsApp para no arriesgar el número, y le suma lo que un navegador no trae: bandeja, notificaciones del escritorio y seguir conectado con la ventana cerrada. Sin telemetría.",
+    features: [
+      "Puente mínimo entre la página y Rust: un script inyectado reemplaza la API de notificaciones del navegador y lee el contador de no leídos. Solo web.whatsapp.com puede llamar a dos comandos, acotados con el sistema de permisos (capabilities) de Tauri.",
+      "Notificaciones del escritorio por D-Bus, una por chat: los mensajes nuevos reemplazan la anterior en vez de apilarse y al hacer clic se abre ese chat.",
+      "Ícono en la bandeja con un indicador de no leídos dibujado en Rust; cerrar la ventana la esconde y WhatsApp sigue conectado. Inicio con el sistema opcional.",
+      "Navegación y descargas restringidas: dentro solo se carga WhatsApp, los links van al navegador solo si son http, https o mailto, y las descargas solo pueden quedar en la carpeta de descargas.",
+      "Revisión de seguridad propia, con pruebas automáticas en Rust y auditoría de dependencias con cargo audit.",
+      "Paquete rpm con acceso de escritorio listo para Wayland, publicado como release en GitHub.",
+    ],
+    tags: ["Tauri 2", "Rust", "JavaScript", "WebKitGTK", "D-Bus", "RPM"],
+    href: "https://github.com/miespinozar/quimera",
+    linkLabel: "Ver en GitHub",
+  },
+  {
     name: "Este portafolio",
     status: "En desarrollo",
     summary:
@@ -77,7 +94,7 @@ const projects = [
 
 <BaseLayout
   title="Proyectos"
-  description="Proyectos de Matías Espinoza: Nimbo, un cliente de escritorio para OneDrive hecho desde cero con Tauri, Vue y Rust, este portafolio y proyectos académicos con Django."
+  description="Proyectos de Matías Espinoza: Nimbo, un cliente de escritorio para OneDrive hecho desde cero con Tauri, Vue y Rust; Quimera, un cliente de WhatsApp Web para Linux en Rust; este portafolio y proyectos académicos con Django."
 >
   <Navbar />
 
