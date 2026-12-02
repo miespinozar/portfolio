@@ -24,7 +24,6 @@ const { logos, title, description } = Astro.props;
           border-purple-500/40
           hover:border-purple-400`}
 >
-  <!-- Logos -->
   <ul class="flex flex-wrap items-center gap-4 mb-6">
     {logos.map((logo) => (
       <li title={logo.name}>
@@ -39,13 +38,9 @@ const { logos, title, description } = Astro.props;
       </li>
     ))}
   </ul>
-
-  <!-- Título -->
   <h3 class="text-xl font-semibold text-white mb-3">
     {title}
   </h3>
-
-  <!-- Descripción -->
   <p class="text-gray-300 leading-relaxed text-sm">
     {description}
   </p>

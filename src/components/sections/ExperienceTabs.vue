@@ -44,7 +44,7 @@ const tabs: {
   {
     id: "exp1",
     title: "Desarrollador SAP Fiori nivel 1",
-    subtitle: "2023 Septiembre – 2025 Marzo · Lion Consulting SPA · Santiago",
+    subtitle: "Septiembre 2023 – Marzo 2025 · Lion Consulting SpA · Santiago",
     role: "Desarrollador SAP Fiori nivel 1",
     items: [
       "Desarrollo de aplicaciones SAP Fiori / SAPUI5 para Credinissan, enfocadas en interfaces modernas y usabilidad interna.",
@@ -52,7 +52,6 @@ const tabs: {
       "Desarrollo de interfaces SAP CPI para la integración con la bodega central de Embonor.",
       "Pruebas manuales y automatizadas con JUnit, Selenium WebDriver, Postman y Cypress.",
       "Soporte a clientes mediante sistema de tickets en Zoho Helpdesk.",
-      "Trabajo bajo metodología Scrum, con planificación y entregas iterativas.",
     ],
     tools: [
       { name: "SAP Fiori", icon: siSap.path },
@@ -70,14 +69,13 @@ const tabs: {
   {
     id: "exp2",
     title: "Back-end Trainee",
-    subtitle: "2022 Mayo – 2023 Agosto · Socius Chile SPA · Santiago",
+    subtitle: "Mayo 2022 – Agosto 2023 · Socius Chile SpA · Santiago",
     role: "Desarrollador Back-end Trainee",
     items: [
       "Desarrollo de microservicios en Java con Spring Boot y Apache Camel para la integración entre sistemas mediante APIs REST.",
       "Persistencia de datos con JPA y autenticación de servicios mediante tokens JWT.",
       "Mantención, corrección y actualización de endpoints REST.",
       "Pruebas unitarias y funcionales con JUnit, Postman y Cypress.",
-      "Trabajo bajo metodología Kanban, con gestión de tareas en Jira.",
     ],
     tools: [
       { name: "Java", icon: siOpenjdk.path },
@@ -96,7 +94,7 @@ const tabs: {
   {
     id: "exp3",
     title: "Práctica en Enel X",
-    subtitle: "2022 Enero – 2022 Abril · Enel X Chile SPA · Santiago",
+    subtitle: "Enero – Abril 2022 · Enel X Chile SpA · Santiago",
     role: "Consultant Responsible Junior (práctica profesional)",
     items: [
       "Soporte a usuarios mediante gestión de incidentes en ServiceNow.",
@@ -110,7 +108,7 @@ const tabs: {
   {
     id: "exp4",
     title: "Práctica en Puma",
-    subtitle: "2020 Enero – 2020 Marzo · Puma Chile S.A. · Santiago",
+    subtitle: "Enero – Marzo 2020 · Puma Chile S.A. · Santiago",
     role: "IT Trainee Helpdesk (práctica profesional)",
     items: [
       "Optimización de consultas SQL del e-commerce sobre SQL Server.",
@@ -190,7 +188,6 @@ function onKey(event: KeyboardEvent, index: number) {
 </script>
 
 <template>
-  <!-- Layout -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
     <!-- Pestañas: una por cargo. La elegida se marca con el borde izquierdo (no solo
          con color) y con aria-selected, para que el lector de pantalla también lo diga. -->
@@ -237,17 +234,12 @@ function onKey(event: KeyboardEvent, index: number) {
         <!-- Los espacios van en este div interno: un panel oculto con until-found
              igual dibuja su propio margen o relleno. -->
         <div class="space-y-6">
-          <!-- Rol -->
           <h3 class="text-white text-2xl font-semibold">
             {{ tab.role }}
           </h3>
-
-          <!-- Subtitulo -->
           <p class="text-gray-400">
             {{ tab.subtitle }}
           </p>
-
-          <!-- Lista -->
           <ul class="space-y-1">
             <li
               v-for="(item, i) in tab.items"
@@ -267,28 +259,7 @@ function onKey(event: KeyboardEvent, index: number) {
                 Herramientas utilizadas
               </p>
 
-              <!-- Mismo HTML que PauseButton.astro (lo hace funcionar BaseLayout) -->
-              <button
-                type="button"
-                data-pausar
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg
-                       text-xs font-semibold text-gray-300 border border-white/10
-                       hover:bg-white/10 hover:text-white
-                       focus-visible:outline-2 focus-visible:outline-[#a78bfa]"
-              >
-                <span class="si-anda inline-flex items-center gap-1.5">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M7 5h3v14H7zM14 5h3v14h-3z" />
-                  </svg>
-                  Pausar animación
-                </span>
-                <span class="si-pausada inline-flex items-center gap-1.5">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                  Reanudar animación
-                </span>
-              </button>
+              <slot name="pausa" />
             </div>
 
             <!-- Carrusel: avanza solo y se pausa con el mouse encima o con el botón -->
@@ -302,7 +273,6 @@ function onKey(event: KeyboardEvent, index: number) {
                   :key="i"
                   :aria-hidden="i >= tab.tools.length ? 'true' : undefined"
                 >
-                  <!-- Tarjeta (mismo estilo que TechCard) -->
                   <div
                     class="flex items-center gap-3 px-4 py-3
                            whitespace-nowrap
@@ -313,7 +283,6 @@ function onKey(event: KeyboardEvent, index: number) {
                            hover:bg-white/10
                            hover:border-purple-400/40"
                   >
-                    <!-- Icono -->
                     <svg
                       v-if="tool.icon"
                       :viewBox="tool.viewBox ?? '0 0 24 24'"
@@ -322,8 +291,6 @@ function onKey(event: KeyboardEvent, index: number) {
                     >
                       <path :d="tool.icon" />
                     </svg>
-
-                    <!-- Nombre -->
                     <span class="text-sm text-gray-200 font-medium">
                       {{ tool.name }}
                     </span>

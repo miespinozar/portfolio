@@ -16,7 +16,6 @@ const tieneFoto = fs.existsSync(path.join(process.cwd(), "public", "profile.png"
     tieneFoto && "md:grid-cols-[1.2fr_auto_0.8fr]",
   ]}
 >
-  <!-- TEXTO -->
   <div class="space-y-4 text-left md:text-justify leading-relaxed text-gray-300">
     <h2 class="text-2xl font-semibold text-purple-400">
       Sobre Matías
@@ -54,8 +53,6 @@ const tieneFoto = fs.existsSync(path.join(process.cwd(), "public", "profile.png"
     <>
       <!-- BARRA (separa el texto de la foto) -->
       <VerticalLine />
-
-      <!-- IMAGEN -->
       <div class="flex justify-center">
         <img
           src={url("/profile.png")}

@@ -82,10 +82,7 @@ const loop = [...techs, ...techs];
 ---
 
 <section class="reveal mt-12 max-w-5xl mx-auto">
-  <!-- Título dinámico -->
   <SectionTitle title="Stack Tecnológico" line={line} />
-
-  <!-- Descripción -->
   <p class="text-gray-400 mt-4 mb-10 leading-relaxed">
     Herramientas y tecnologías que utiliza para construir aplicaciones modernas,
     limpias y mantenibles.
@@ -95,8 +92,6 @@ const loop = [...techs, ...techs];
   <div class="flex justify-end mb-3">
     <PauseButton />
   </div>
-
-  <!-- Carrusel -->
   <div class="tech-strip overflow-hidden py-2" role="region" aria-label="Tecnologías">
     <ul class="tech-track flex gap-5 w-max">
       {loop.map((tech, i) => (

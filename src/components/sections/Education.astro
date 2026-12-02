@@ -36,11 +36,7 @@ const education = [
 ---
 
 <section class="reveal mt-9 max-w-6xl mx-auto md:px-6">
-
-  <!-- Título dinámico -->
   <SectionTitle title="Educación" line={line} />
-
-  <!-- Grid -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mt-12 w-full">
     {education.map((item) => (
       <Card
@@ -48,22 +44,15 @@ const education = [
                 border-purple-500/40
                 hover:border-purple-400`}
       >
-        <!-- Institución -->
         <p class="text-cyan-400 text-sm font-semibold mb-3">
           {item.meta}
         </p>
-
-        <!-- Título -->
         <h3 class="text-xl font-semibold text-white mb-3">
           {item.title}
         </h3>
-
-        <!-- Detalle -->
         <p class="text-gray-300 leading-relaxed text-sm">
           {item.text}
         </p>
-
-        <!-- Enlace al certificado -->
         <a
           href={item.href}
           target="_blank"

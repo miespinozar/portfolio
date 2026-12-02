@@ -2,6 +2,7 @@
 // El título es estático (Astro); solo las pestañas necesitan Vue para los clics.
 import SectionTitle from "@/components/ui/SectionTitle.astro";
 import ExperienceTabs from "@/components/sections/ExperienceTabs.vue";
+import PauseButton from "@/components/ui/PauseButton.astro";
 
 interface Props {
   line?: "left" | "right";
@@ -11,11 +12,11 @@ const { line = "left" } = Astro.props;
 ---
 
 <section class="reveal max-w-5xl mx-auto mt-28">
-
-  <!-- Título dinámico -->
   <SectionTitle title="Experiencia" line={line} />
 
   <!-- Pestañas (Vue) -->
-  <ExperienceTabs client:load />
+  <ExperienceTabs client:load>
+    <PauseButton slot="pausa" />
+  </ExperienceTabs>
 
 </section>
