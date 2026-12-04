@@ -27,6 +27,7 @@ html[data-tema="oscuro"] {
 
 :root {
   --tema-fuerte: light-dark(#0f172a, #ffffff); /* títulos */
+  --tema-titulo: light-dark(#1565d8, #ffffff); /* títulos de página y de sección: azul en claro, como en Inicio */
   --tema-texto: light-dark(#1e293b, #e5e7eb); /* texto normal */
   --tema-suave: light-dark(#334155, #d1d5db); /* párrafos */
   --tema-tenue: light-dark(#475569, #9ca3af); /* fechas, notas */
@@ -50,6 +51,7 @@ html[data-tema="oscuro"] {
    y cambian solas con el tema. */
 @theme inline {
   --color-fuerte: var(--tema-fuerte);
+  --color-titulo: var(--tema-titulo);
   --color-texto: var(--tema-texto);
   --color-suave: var(--tema-suave);
   --color-tenue: var(--tema-tenue);
