@@ -9,16 +9,16 @@ import ProjectCard from "@/components/ui/ProjectCard.astro";
 const projects = [
   {
     name: "Nimbo",
-    status: "En desarrollo · v0.8.0",
+    status: "En desarrollo · v0.9.1",
     summary:
       "Cliente de escritorio para OneDrive hecho desde cero con Tauri, Rust y Vue, con una estética propia: un dashboard glass que muestra de un vistazo cuánto espacio se usa y en qué. Una sola base de código con dos ediciones: Nimbo para Windows y Nimbus para Linux.",
     features: [
       "Carpetas sincronizadas en ambos sentidos que nunca pisan una edición hecha en otro lado: cada archivo guarda su versión (eTag) y solo se sube o se borra si en OneDrive sigue igual.",
       "Freno de borrados: si una sincronización va a mandar muchos archivos a la papelera, se detiene y muestra qué se borraría antes de seguir. Los renombres y movimientos se detectan y se repiten en el otro lado.",
       "Inicio de sesión con Microsoft mediante OAuth con PKCE; los tokens se guardan en el llavero del sistema, nunca en el repositorio.",
-      "Más de 150 pruebas automáticas: unitarias en Rust y en Vue, y escenarios BDD en Gherkin sobre la sincronización.",
+      "Casi 300 pruebas automáticas: unitarias en Rust y en Vue, y escenarios BDD en Gherkin sobre la sincronización.",
       "Integración continua en GitLab: formato, clippy, pruebas con cobertura, detección de secretos y auditoría de dependencias.",
-      "Instalador .msi para Windows y paquetes rpm y deb para Linux, con modo claro u oscuro y efectos Mica y Cristal en Windows 11.",
+      "Instalador .msi para Windows con actualizaciones automáticas firmadas, y paquetes rpm y deb para Linux. Modo claro u oscuro, temas, y efecto de vidrio Cristal en Windows 10 y 11 y en Linux con KDE Plasma (además de Mica en Windows 11).",
     ],
     tags: [
       "Tauri 2",
